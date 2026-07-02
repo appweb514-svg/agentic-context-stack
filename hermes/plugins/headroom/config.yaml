@@ -1,0 +1,10 @@
+# Headroom plugin configuration for Hermes
+enabled: true
+cache_path: "~/.cache/headroom/cache.db"
+min_content_length: 100
+auto_decompress: true
+
+# Hermes hook binding
+hooks:
+  pre_model_call: "headroom.middleware.pre_model_call"
+  post_model_call: "headroom.middleware.post_model_call"

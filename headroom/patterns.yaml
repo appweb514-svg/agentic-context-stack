@@ -1,0 +1,103 @@
+# Headroom compression patterns
+# Each pattern describes how to recognize and compress token-heavy payloads.
+
+build_log:
+  name: build_log
+  description: "Compiler/build tool output with warnings, errors, and progress lines"
+  min_length: 200
+  max_summary_lines: 10
+  compression_ratio_target: 0.10
+  preserve_first_n_lines: 5
+  preserve_last_n_lines: 5
+  triggers:
+    - "(make\\[\\d+\\]|gcc|g\\+\\+|clang|swiftc)"
+    - "(Compiling |Build |Linking )"
+    - "(ccache|cmake|ninja)"
+    - "(cargo build|go build)"
+    - "(npm (run|build)|yarn (run|build)|pnpm (run|build))"
+    - "(pip install|poetry install|bundle install)"
+    - "(\\d+ (warning|error))"
+
+test_output:
+  name: test_output
+  description: "Test runner output with PASS/FAIL lines and coverage"
+  min_length: 150
+  max_summary_lines: 15
+  compression_ratio_target: 0.12
+  preserve_first_n_lines: 2
+  preserve_last_n_lines: 5
+  triggers:
+    - "(PASS|FAIL|✓|✗|\\bOK\\b|\\bKO\\b)"
+    - "(test_|_test|spec_|_spec)"
+    - "(pytest|jest|rspec|mocha|vitest|go test)"
+    - "(\\d+ passed|\\d+ failed|\\d+ skipped)"
+    - "(Test Suites:|Tests:)"
+    - "(coverage|% covered)"
+
+json_blob:
+  name: json_blob
+  description: "Large JSON payloads"
+  min_length: 500
+  max_summary_lines: 8
+  compression_ratio_target: 0.08
+  preserve_first_n_lines: 2
+  preserve_last_n_lines: 1
+  triggers:
+    - "(\\{\".*\\\":)"
+    - "(\\[.*\\{\".*\\\":)"
+
+stacktrace:
+  name: stacktrace
+  description: "Stack traces with file paths and line numbers"
+  min_length: 100
+  max_summary_lines: 6
+  compression_ratio_target: 0.08
+  preserve_first_n_lines: 3
+  preserve_last_n_lines: 1
+  triggers:
+    - "(Traceback \\(most recent call last\\))"
+    - "(Error:.*\\n.*\\(.*\\.\\w+:\\d+\\))"
+    - "(^\\s+at .*\\(.*\\.\\w+:\\d+\\))"
+    - "(^\\s+File \".*\\.\\w+\", line \\d+)"
+    - "(panic:)"
+    - "(RuntimeError|TypeError|ValueError|KeyError)"
+
+rag_results:
+  name: rag_results
+  description: "RAG/search results with document chunks and scores"
+  min_length: 400
+  max_summary_lines: 12
+  compression_ratio_target: 0.15
+  preserve_first_n_lines: 1
+  preserve_last_n_lines: 1
+  triggers:
+    - "(score:?\\s*[\\d.]+|relevance:?\\s*[\\d.]+)"
+    - "(<context>|</context>|\\[context\\])"
+    - "(Document \\d+|Chunk \\d+)"
+
+pip_npm_install:
+  name: pip_npm_install
+  description: "Package manager install logs"
+  min_length: 300
+  max_summary_lines: 8
+  compression_ratio_target: 0.05
+  preserve_first_n_lines: 3
+  preserve_last_n_lines: 3
+  triggers:
+    - "(pip install|npm install|yarn add|pnpm add)"
+    - "(Collecting |Downloading |Installing )"
+    - "(added \\d+ package|installed \\d+ package)"
+    - "(Resolving dependencies)"
+
+linter_output:
+  name: linter_output
+  description: "Linter output with line-by-line violations"
+  min_length: 200
+  max_summary_lines: 10
+  compression_ratio_target: 0.10
+  preserve_first_n_lines: 3
+  preserve_last_n_lines: 2
+  triggers:
+    - "(:\\d+:\\d+: (error|warning|info))"
+    - "(\\d+ problems? \\(\\d+ errors?)"
+    - "(flake8|pylint|eslint|prettier|black|ruff)"

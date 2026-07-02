@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual env
+venv/
+.venv/
+env/
+
+# NeuralMind indices
+.neuralmind/
+
+# Headroom cache
+.cache_headroom/
+
+# Benchmark output
+benchmark/output/
+benchmark/*.png
+benchmark/*.html
+benchmark/*.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Hermes local
+hermes/plugins/*/__pycache__/
+
+# Distribution
+*.tar.gz
+*.whl

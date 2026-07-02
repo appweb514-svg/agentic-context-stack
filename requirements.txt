@@ -1,0 +1,19 @@
+# Core
+pyyaml>=6.0
+pydantic>=2.0
+numpy>=1.24
+
+# NeuralMind — semantic memory
+lancedb>=0.27.0
+# llama-cpp-python>=0.2.0  (install separately: pip install llama-cpp-python)
+
+# Headroom — built on stdlib (sqlite3)
+
+# Ponytail — built on stdlib
+
+# Benchmark
+tabulate>=0.9
+matplotlib>=3.7
+
+# Dev
+pytest>=7.0

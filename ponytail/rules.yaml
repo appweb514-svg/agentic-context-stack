@@ -1,0 +1,61 @@
+# Ponytail built-in rules
+# Each rule is a checkable constraint on generated code.
+
+rules:
+  - name: no_new_deps_without_justification
+    description: New dependencies (import/require/from) must include a justification
+    severity: error
+    auto_fixable: false
+
+  - name: stdlib_over_pypi
+    description: Prefer stdlib over PyPI packages when stdlib alternatives exist
+    severity: warning
+    auto_fixable: false
+
+  - name: no_new_utils_file
+    description: Don't create new util files if existing ones have similar helpers
+    severity: error
+    auto_fixable: false
+
+  - name: prefer_config_over_hardcode
+    description: Extract magic values/constants into config rather than hardcoding
+    severity: warning
+    auto_fixable: false
+
+  - name: no_duplicate_abstraction
+    description: Don't create a new abstraction when a similar one already exists
+    severity: error
+    auto_fixable: false
+
+  - name: existing_tool_first
+    description: Use existing tool/function before creating a new one
+    severity: error
+    auto_fixable: false
+
+  - name: minimal_diff
+    description: Prefer surgical edits over rewrites
+    severity: warning
+    auto_fixable: false
+
+  - name: comment_required_for_complex
+    description: Complex logic must have inline comments explaining why
+    severity: info
+    auto_fixable: false
+
+  - name: no_dead_code
+    description: Don't leave unused imports, variables, or functions
+    severity: warning
+    auto_fixable: true
+
+  - name: respect_existing_patterns
+    description: Match existing code style, naming conventions, and patterns
+    severity: warning
+    auto_fixable: false
+
+# Known PyPI → stdlib replacements
+stdlib_replacements:
+  requests: urllib.request
+  simplejson: json
+  pytz: datetime.timezone
+  python-dotenv: os.environ
+  toml: tomllib
